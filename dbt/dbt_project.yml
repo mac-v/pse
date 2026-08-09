@@ -1,0 +1,13 @@
+name: 'pse_pipeline'
+version: '0.1.0'
+profile: 'pse_pipeline'
+
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+
+models:
+  pse_pipeline:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
