@@ -1,0 +1,23 @@
+name: cd
+on:
+  push:
+    branches: [main]
+
+concurrency: deploy-prod
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: prod
+    env:
+      DBT_HOST:      ${{ secrets.DBT_HOST }}
+      DBT_HTTP_PATH: ${{ secrets.DBT_HTTP_PATH }}
+      DBT_TOKEN:     ${{ secrets.DBT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v9.0.0
+        with:
+          python-version: '3.12'
+          enable-cache: true
+      - run: uv sync --frozen --no-dev
+      - run: uv run dbt build --target prod --project-dir dbt --profiles-dir dbt
