@@ -1,1 +1,5 @@
 # Astro Runtime includes the following pre-installed providers packages: https://www.astronomer.io/docs/astro/runtime-image-architecture#provider-packages
+pyarrow==25.0.0
+databricks-sql-connector==4.3.0
+dbt-core==1.12.0
+dbt-databricks==1.12.3
