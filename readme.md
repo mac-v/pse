@@ -5,7 +5,7 @@ DBT_HTTP_PATH=
 DBT_TOKEN=
 ```
 
-## Airflow 
+## Airflow
 ```
 mkdir ./airflow && cd ~/airflow
 astro dev init

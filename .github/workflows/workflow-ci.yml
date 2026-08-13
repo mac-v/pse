@@ -15,4 +15,4 @@ jobs:
           enable-cache: true
       - run: uv sync --frozen
       - run: uv run ruff check .
-      - run: uv run dbt parse --project-dir dbt --profiles-dir dbt
+      - run: uv run dbt parse --project-dir airflow/include/dbt --profiles-dir airflow/include/dbt

@@ -15,4 +15,5 @@ dev = [
 ]
 
 [tool.ruff]
+
 extend-exclude = ["airflow/.astro/", "airflow/dags/exampledag.py", "airflow/tests/"]
